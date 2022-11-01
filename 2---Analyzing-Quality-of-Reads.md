@@ -57,3 +57,25 @@ microcitrus_australasica_pacbio.4.fastq
 > * `-d` is to make the minimap2 database in parallel to the other tasks
 > * `-o` is the output directory
 > * The final line is where our input file name goes.
+
+Of course, you could also eventually turn this into a for loop, which would look something along the lines of what is depicted below. What this for loop essentially does is run LongQC in addition to Minimap to produce the LongQC output and, in parallel, make the Minimap database. The output file uses the base name described to save into an output directory.
+
+> ```
+>for f in *.fastq.gz
+>do
+>    python /sphinx_local/software/LongQC/longQC.py sampleqc \
+>    -x pb-hifi \
+>    -p 15 \
+>    -d \ 
+>    -o $f-output \ 
+>    $f 
+>done
+> ```
+
+Importantly, since the files types are different for the exam (Oxford Nanopore vs. PacBio HiFi), we split it into two individual runs for the LongQC analysis instead of making a for loop.
+
+Now that we have our html files, we will `scp` them to our local devices.
+
+```
+scp 
+```
