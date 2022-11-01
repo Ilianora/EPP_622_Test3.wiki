@@ -1,0 +1,59 @@
+# Assessing Quality with LongQC
+
+We'll be using a program called `longqc` (found at GitHub at: [https://github.com/yfukasawa/LongQC](https://github.com/yfukasawa/LongQC)), with the manuscript for the package found [here](https://academic.oup.com/g3journal/article/10/4/1193/6026196).
+
+In order to do this, we will first create a directory for our LongQC analysis. To begin, we will start in our working directory for test 3, which upon typing `pwd`, should return something along the lines of `/pickett_shared/teaching/EPP622_Fall2022/analysis_test3/<yourusername>`
+
+```
+mkdir 2_longqc
+cd 2_longqc
+```
+
+Now, let's soft link our files over using our wildcard to pull over all our fastq files. 
+
+```
+ln -s ../1_reads/*.fastq
+```
+
+## Using Miniconda
+
+If you do not have Miniconda installed, you will have to do so before running the rest of the code.
+
+To install Miniconda, please visit their website and use the `wget` command for install.
+
+We will create a LongQC environment to run this. 
+
+```
+
+```
+
+## Running LongQC
+
+Once we have LongQC installed, we will activate it's environment that we just created.
+
+```
+conda activate longqc_env
+```
+
+Keep in mind you can always deactivate this with `conda deactivate`. We're going to test that this install worked by running the following line of code to get help documentation for LongQC.
+
+```
+python /sphinx_local/software/LongQC/longQC.py --help
+```
+
+If that returned the help documentation, then you're good to go! Let's go ahead and run this on our samples.
+
+```
+python /sphinx_local/software/LongQC/longQC.py sampleqc \
+-x pb-hifi \
+-p 15 \
+-d \ 
+-o pacbio_output \ 
+microcitrus_australasica_pacbio.4.fastq
+```
+.. where our included arguments are the initial line with the function, `sampleqc`, drawn from python and the local install site.
+> * `-x` is the type of sample we have (in this case, PacBio HiFi reads)
+> * `-p` is the number of CPUs
+> * `-d` is to make the minimap2 database in parallel to the other tasks
+> * `-o` is the output directory
+> * The final line is where our input file name goes.
