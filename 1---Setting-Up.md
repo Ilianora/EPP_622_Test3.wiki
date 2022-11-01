@@ -16,8 +16,10 @@ ln -s /pickett_shared/teaching/EPP622_Fall2022/raw_data/citrus_test2/microcitrus
 ln -s /pickett_shared/teaching/EPP622_Fall2022/raw_data/citrus_test2/microcitrus_australasica_nanopore.4.fastq .
 ```
 
-We can check that these worked using `ls`, your samples should appear. Now that we've done that, we're going to add the reference genome. Keep in mind this is not typically provided, so you would have to find a reference genome that works for your samples. Regardless, we're going to soft link those reference files.
+We can check that these worked using `ls`, your samples should appear. Now that we've done that, we're going to add the reference genome. Keep in mind this is not typically provided, so you would have to find a reference genome that works for your samples. Regardless, we're going to soft link those reference files. I'm going to put them into their own directory for organization.
 
 ```
+mkdir ref_genome
+cd ref_genome
 ln -s /pickett_shared/teaching/EPP622_Fall2022/raw_data/citrus_test2/Maustralasica_genome.4.fasta .
 ```
