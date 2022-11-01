@@ -27,11 +27,26 @@ wget https://repo.anaconda.com/miniconda/Miniconda3-py39_4.12.0-Linux-x86_64.sh
 
 After you install Miniconda, you will then run the script by typing `bash` and then using tab-complete to fill out the name. You can type `bash M` and then tab-complete from there. That is very important to completing the install of Miniconda.
 
-We will create a LongQC environment to run this. 
+We will install LongQC to do this, per directions on their GitHub. Letters denote, assumedly, the order in which these packages need to be installed.
 
 ```
+a) conda install h5py
+b) conda install -c bioconda pysam
+c) conda install -c bioconda edlib
+   conda install -c bioconda python-edlib
+```
+
+Once this is installed, we will then add minimap2.
 
 ```
+cd /path/to/download/
+git clone https://github.com/yfukasawa/LongQC.git
+cd LongQC/minimap2-coverage && make
+```
+
+### Make a LongQC environment
+
+
 
 ## Running LongQC
 
