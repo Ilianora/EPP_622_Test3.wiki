@@ -27,7 +27,7 @@ wget https://repo.anaconda.com/miniconda/Miniconda3-py39_4.12.0-Linux-x86_64.sh
 
 After you install Miniconda, you will then run the script by typing `bash` and then using tab-complete to fill out the name. You can type `bash M` and then tab-complete from there. That is very important to completing the install of Miniconda.
 
-We will install LongQC to do this, per directions on their GitHub. Letters denote, assumedly, the order in which these packages need to be installed.
+We will install LongQC to do this, per directions on their GitHub. Letters denote, assumedly, the order in which these packages need to be installed. We will do this within our 2_longqc directory.
 
 ```
 a) conda install h5py
@@ -59,21 +59,32 @@ conda activate longqc_env
 Keep in mind you can always deactivate this with `conda deactivate`. We're going to test that this install worked by running the following line of code to get help documentation for LongQC.
 
 ```
-python /sphinx_local/software/LongQC/longQC.py --help
+python LongQC/LongQC/longQC.py --help
 ```
 
 If that returned the help documentation, then you're good to go! Let's go ahead and run this on our samples.
 
 ```
-python /sphinx_local/software/LongQC/longQC.py sampleqc \
+python LongQC/LongQC/longQC.py sampleqc \
 -x pb-hifi \
 -p 15 \
 -d \ 
 -o pacbio_output \ 
 microcitrus_australasica_pacbio.4.fastq
 ```
+
+...and then for the Nanopore file...
+
+```
+ python LongQC/LongQC/longQC.py sampleqc \
+    -x ont-rapid \
+    -p 15 \
+    -o ont_output \
+    microcitrus_australasica_nanopore.4.fastq  
+```
+
 .. where our included arguments are the initial line with the function, `sampleqc`, drawn from python and the local install site.
-> * `-x` is the type of sample we have (in this case, PacBio HiFi reads)
+> * `-x` is the type of sample we have (in this case, PacBio HiFi reads or Oxford Nanopore reads)
 > * `-p` is the number of CPUs
 > * `-d` is to make the minimap2 database in parallel to the other tasks
 > * `-o` is the output directory
