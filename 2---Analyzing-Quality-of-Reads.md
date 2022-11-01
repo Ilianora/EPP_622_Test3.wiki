@@ -17,9 +17,15 @@ ln -s ../1_reads/*.fastq
 
 ## Using Miniconda
 
-If you do not have Miniconda installed, you will have to do so before running the rest of the code.
+If you do not have Miniconda installed, you will have to do so before running the rest of the code. We will install this in our home directory.
 
-To install Miniconda, please visit their website and use the `wget` command for install.
+To install Miniconda, please visit their website and use the `wget` command for install, such as the example below.
+
+```
+wget https://repo.anaconda.com/miniconda/Miniconda3-py39_4.12.0-Linux-x86_64.sh
+```
+
+After you install Miniconda, you will then run the script by typing `bash` and then using tab-complete to fill out the name. You can type `bash M` and then tab-complete from there. That is very important to completing the install of Miniconda.
 
 We will create a LongQC environment to run this. 
 
@@ -29,7 +35,7 @@ We will create a LongQC environment to run this.
 
 ## Running LongQC
 
-Once we have LongQC installed, we will activate it's environment that we just created.
+Once we have LongQC installed, we will activate the environment that we just created.
 
 ```
 conda activate longqc_env
