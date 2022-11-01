@@ -106,8 +106,11 @@ Of course, you could also eventually turn this into a for loop, which would look
 
 Importantly, since the files types are different for the exam (Oxford Nanopore vs. PacBio HiFi), we split it into two individual runs for the LongQC analysis instead of making a for loop.
 
-Now that we have our html files, we will `scp` them to our local devices.
+Now that we have our html files, we will `scp` them to our local devices. Open a terminal that is connected to your local computer, and then `cd` into the directory where you would like your files to be deposited. Then, use the `scp` command to bring the files over from Sphinx.
 
 ```
-scp 
+scp <yourusername>@sphinx.ag.utk.edu:/pickett_shared/teaching/EPP622_Fall2022/analysis_test3/<yourusername>/2_longqc/pacbio_output/web_summary.html .
+scp <yourusername>@sphinx.ag.utk.edu:/pickett_shared/teaching/EPP622_Fall2022/analysis_test3/<yourusername>/2_longqc/ont_output/web_summary.html .
 ```
+
+Now, we can open these html files on our local devices to view the reports.
