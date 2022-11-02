@@ -6,4 +6,4 @@ Welcome to the EPP_622_Test3 wiki!
 
 [[3 - Mapping Reads with Minimap2]]
 
-[[4 - Map Reads to the Reference Genome with Sniffles]]
+[[4 - Identify Structural Variants with Sniffles]]
