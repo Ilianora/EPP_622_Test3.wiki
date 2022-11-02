@@ -15,7 +15,7 @@ We need to soft link our SAM files here.
 ln -s ../3_minimap2/*.sam
 ```
 
-We are going to turn our SAM file from Minimap2 into a BAM file. Once we do that, we will sort and index the output files. We'll use spack to open `samtools`. 
+We are going to turn our SAM file from Minimap2 into a BAM file. Once we do that, we will sort and index the output files. We'll use spack to open `samtools`. Then, we can use our sorted BAM files to get our VCF files.
 
 ```
 spack load /r67sol
@@ -35,3 +35,11 @@ sniffles --input pacbio_sv.sorted.bam --vcf pacbio_sv.vcf -t 8
 sniffles --input nanopore_sv.sorted.bam --vcf nanopore_sv.vcf -t 8
 conda deactivate
 ```
+
+Based on these, we have to answer the following questions:
+Compare the number of detected SVs overall, and specifically, the number of ...
+* Deletion (DEL)
+* Duplication (DUP)
+* Insertion (INS)
+* Inversion (INV)
+* Translocation (BND for break end)
