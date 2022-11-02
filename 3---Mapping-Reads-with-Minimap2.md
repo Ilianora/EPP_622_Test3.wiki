@@ -36,6 +36,18 @@ This code has the following arguments:
 > * input reference genome, which ends in .fasta in this case, but could also be .fa
 > * and finally our input sequence that we are interested in analyzing
 
+Similarly, we will run this again for the nanopore reads. You may want to do this in a second directory to avoid the Minimap2 overwriting itself. Note here that we change the `-ax` parameter to match our Nanopore reads.
 
+```
+/sphinx_local/software/minimap2-2.24_x64-linux/minimap2 \
+        -ax map-ont \
+        --eqx \
+        -o nanopore.sam \
+        -t 10 \
+        Maustralasica_genome.4.fasta \
+        microcitrus_australasica_nanopore.4.fastq 
+```
+
+Once this is complete, I have two .sam files - one named nanopore.sam for my Nanopore seqs, and then one named pacbio.sam for my PacBio HiFi seqs.
 
 
