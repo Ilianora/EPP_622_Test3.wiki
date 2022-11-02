@@ -49,3 +49,14 @@ To do this, I am going to load nano to get an initial visualization of my data, 
 ```
 spack load nano
 nano pacbio_sv.vcf
+```
+
+Based on this, I can tell there's unique lines that describe the different categories that we're interested in. So, I've used the `grep` function with the additional `-c`, which counts the number of occurrences per line (keep in mind that if you want it to check it multiple parameters within a line, this flag will not be helpful), to pull out the values of interest. I know it's repetitive, but I'm not sure I have the brainpower for anything more elegant. 
+
+```
+grep -c '<DEL>' *pacbio_sv.vcf
+grep -c '<INS>' *pacbio_sv.vcf
+grep -c '<DUP>' *pacbio_sv.vcf
+grep -c '<INV>' *pacbio_sv.vcf
+grep -c '<BND>' *pacbio_sv.vcf
+```
