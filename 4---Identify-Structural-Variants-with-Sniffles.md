@@ -43,3 +43,9 @@ Compare the number of detected SVs overall, and specifically, the number of ...
 * Insertion (INS)
 * Inversion (INV)
 * Translocation (BND for break end)
+
+To do this, I am going to load nano to get an initial visualization of my data, since I'm not sure how the VCF files will initially look.
+
+```
+spack load nano
+nano pacbio_sv.vcf
