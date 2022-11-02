@@ -4,6 +4,6 @@ Welcome to the EPP_622_Test3 wiki!
 
 [[2 - Analyzing Quality of Reads]]
 
-[[3 - Assembly with Flye]]
+[[3 - Mapping Reads with Minimap2]]
 
 [[4 - Map Reads to the Reference Genome with Sniffles]]
