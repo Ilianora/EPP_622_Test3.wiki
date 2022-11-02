@@ -50,8 +50,6 @@ conda deactivate
 spack load bcftools
 bcftools stats pacbio_sv.vcf.gz > pacbio_sv.vchk
 bcftools stats nanopore_sv.vcf.gz > nanopore_sv.vchk
-plot-vcfstats pacbio_sv.vchk -p plots/
-plot-vcfstats nanopore_sv.vchk -p plots/
 ```
 
 
