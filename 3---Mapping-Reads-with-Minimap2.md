@@ -12,8 +12,8 @@ cd 3_minimap
 Then, I'm going to soft link my files over. 
 
 ```
-ln -s ../1_reads/*.fastq
-ln -s ../1_reads/ref_genome/*.fasta
+ln -s ../1_reads/*.fastq .
+ln -s ../1_reads/ref_genome/*.fasta .
 ```
 
 Once we do that, we're ready to run Minimap2. For the PacBio reads, I ran the following code.
