@@ -55,7 +55,7 @@ Based on this, I can tell there's unique lines that describe the different categ
 
 ```
 grep -c '<DEL>' *pacbio_sv.vcf
-grep -c '<INS>' *pacbio_sv.vcf
+grep -c 'SVTYPE=INS' *pacbio_sv.vcf
 grep -c '<DUP>' *pacbio_sv.vcf
 grep -c '<INV>' *pacbio_sv.vcf
 grep -c '<BND>' *pacbio_sv.vcf
@@ -63,22 +63,22 @@ grep -c '<BND>' *pacbio_sv.vcf
 For the PacBio file:
 * Deletion (DEL): 2000
 * Duplication (DUP): 30
-* Insertion (INS): 19
+* Insertion (INS): 1749
 * Inversion (INV): 126
 * Translocation (BND for break end): 0
 
 ```
 grep -c '<DEL>' *nanopore_sv.vcf
-grep -c '<INS>' *nanopore_sv.vcf
+grep -c 'SVTYPE=INS' *nanopore_sv.vcf
 grep -c '<DUP>' *nanopore_sv.vcf
 grep -c '<INV>' *nanopore_sv.vcf
 grep -c '<BND>' *nanopore_sv.vcf
 ```
 
 For the Oxford Nanopore file:
-* Deletion (DEL): 1,781
+* Deletion (DEL): 1781
 * Duplication (DUP): 10
-* Insertion (INS): 17
+* Insertion (INS): 1736
 * Inversion (INV): 62
 * Translocation (BND for break end): 0
 
