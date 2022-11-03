@@ -12,7 +12,7 @@ cd 2_longqc
 Now, let's soft link our files over using our wildcard to pull over all our fastq files. 
 
 ```
-ln -s ../1_reads/*.fastq
+ln -s ../1_reads/*.fastq .
 ```
 
 ## Using Miniconda
@@ -43,10 +43,6 @@ cd /path/to/download/
 git clone https://github.com/yfukasawa/LongQC.git
 cd LongQC/minimap2-coverage && make
 ```
-
-### Make a LongQC environment
-
-
 
 ## Running LongQC
 
