@@ -36,23 +36,6 @@ sniffles --input nanopore_sv.sorted.bam --vcf nanopore_sv.vcf -t 8
 conda deactivate
 ```
 
-Once this is done, we can then produce the VCF stats.
-
-```
-conda create -n tabix -c bioconda tabix 
-conda activate tabix
-bgzip pacbio_sv.vcf
-bgzip nanopore_sv.vcf
-tabix pacbio_sv.vcf.gz
-tabix nanopore_sv.vcf.gz
-conda deactivate
-
-spack load bcftools
-bcftools stats pacbio_sv.vcf.gz > pacbio_sv.vchk
-bcftools stats nanopore_sv.vcf.gz > nanopore_sv.vchk
-```
-
-
 Based on these, we have to answer the following questions:
 Compare the number of detected SVs overall, and specifically, the number of ...
 * Deletion (DEL)
@@ -98,3 +81,5 @@ For the Oxford Nanopore file:
 * Insertion (INS): 17
 * Inversion (INV): 62
 * Translocation (BND for break end): 0
+
+Now we can `scp` our stuff to our local computer to analyze in IGV.
