@@ -1,4 +1,6 @@
-Welcome to the EPP_622_Test3 wiki!
+# Test 3
+
+For test 3, we are going to identify structural variants in Oxford Nanopore and PacBio HiFi reads.
 
 [[1 - Setting Up]]
 
