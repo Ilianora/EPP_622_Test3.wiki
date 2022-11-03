@@ -12,7 +12,7 @@ cd 4_structural_variants
 We need to soft link our SAM files here.
 
 ```
-ln -s ../3_minimap2/*.sam
+ln -s ../3_minimap2/*.sam .
 ```
 
 We are going to turn our SAM file from Minimap2 into a BAM file. Once we do that, we will sort and index the output files. We'll use spack to open `samtools`. Then, we can use our sorted BAM files to get our VCF files.
